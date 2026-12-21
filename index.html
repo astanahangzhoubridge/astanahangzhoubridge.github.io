@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astana Hangzhou Bridge — девелопер проектов умных регионов</title>
+<meta name="description" content="Astana Hangzhou Bridge (AHB) — казахстанская компания, которая развивает проекты умных городов и регионов, опираясь на опыт Ханчжоу.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102A4C'/%3E%3Cpath d='M10 40 Q32 14 54 40' stroke='white' stroke-width='4' fill='none'/%3E%3Cline x1='6' y1='40' x2='58' y2='40' stroke='white' stroke-width='4'/%3E%3Ccircle cx='12' cy='40' r='4' fill='%23D4AE37'/%3E%3Ccircle cx='52' cy='40' r='4' fill='%23D4AE37'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102A4C;--navy2:#0B1E37;--gold:#D4AE37;--ink:#1B2433;--muted:#5B6778;--line:#E3E7EE;--bg:#F6F8FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(16,42,76,.97);backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;letter-spacing:1px}
+.brand small{display:block;font-weight:500;font-size:10px;letter-spacing:2.5px;color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#C9D3E2;font-size:14px;font-weight:500}
+.menu a:hover{color:#fff}
+.lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:20px;overflow:hidden}
+.lang button{background:none;border:0;color:#C9D3E2;padding:5px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
+.lang button.on{background:var(--gold);color:var(--navy)}
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#1d3d68 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff;padding:96px 0 104px;overflow:hidden;position:relative}
+.hero .eyebrow{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:52px;line-height:1.12;font-weight:800;margin:18px 0 22px;max-width:760px}
+.hero p{font-size:19px;color:#C9D3E2;max-width:640px}
+.hero .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:8px;font-weight:600;font-size:15px}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.hero svg.bridge{position:absolute;right:-60px;bottom:-30px;width:560px;opacity:.13}
+.badge{margin-top:48px;display:inline-flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:12px 18px;border-radius:10px;font-size:14px;color:#E4EAF3}
+.badge b{color:var(--gold)}
+section{padding:88px 0}
+section.alt{background:var(--bg)}
+.kicker{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+h2{font-size:36px;line-height:1.2;color:var(--navy);margin:10px 0 18px;font-weight:800}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 18px;position:relative}
+.step b{display:block;color:var(--navy);font-size:15px;margin:10px 0 6px}
+.step span{font-size:13.5px;color:var(--muted)}
+.step i{font-style:normal;font-weight:800;color:var(--gold);font-size:22px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 16px;font-size:14px;font-weight:500;color:var(--navy)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.quote{background:var(--navy);color:#fff;border-radius:16px;padding:40px}
+.quote p{font-size:20px;line-height:1.5}
+.quote small{display:block;color:var(--gold);margin-top:16px;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.team .card{display:flex;gap:18px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex-shrink:0}
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact .lead{color:#C9D3E2;margin:0 auto}
+.contact .lines{margin-top:32px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;font-size:17px}
+.contact .lines a{color:var(--gold);font-weight:600}
+footer{background:var(--navy2);color:#8FA0B8;font-size:13px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+[data-en]{}
+@media(max-width:900px){.hero h1{font-size:36px}.g3,.g4,.g2,.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.menu a{display:none}h2{font-size:28px}section{padding:64px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><svg width="40" height="24" viewBox="0 0 80 46"><path d="M8 34 Q40 2 72 34" stroke="#fff" stroke-width="4" fill="none"/><line x1="2" y1="34" x2="78" y2="34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g stroke="#fff" stroke-width="2"><line x1="22" y1="34" x2="22" y2="20"/><line x1="31" y1="34" x2="31" y2="15"/><line x1="40" y1="34" x2="40" y2="13"/><line x1="49" y1="34" x2="49" y2="15"/><line x1="58" y1="34" x2="58" y2="20"/></g><circle cx="9" cy="34" r="4.5" fill="#D4AE37"/><circle cx="71" cy="34" r="4.5" fill="#D4AE37"/></svg>
+    <span>AHB<small>ASTANA · HANGZHOU · BRIDGE</small></span></a>
+  <nav class="menu">
+    <a href="#about" data-ru="О компании" data-en="About">О компании</a>
+    <a href="#what" data-ru="Что мы делаем" data-en="What we do">Что мы делаем</a>
+    <a href="#directions" data-ru="Направления" data-en="Focus areas">Направления</a>
+    <a href="#team" data-ru="Команда" data-en="Team">Команда</a>
+    <a href="#contact" data-ru="Контакты" data-en="Contact">Контакты</a>
+    <div class="lang"><button id="ru" class="on">RU</button><button id="en">EN</button></div>
+  </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div class="eyebrow" data-ru="Казахстан × Ханчжоу" data-en="Kazakhstan × Hangzhou">Казахстан × Ханчжоу</div>
+  <h1 data-ru="Девелопер проектов умных городов и регионов" data-en="Developer of smart city and smart region projects">Девелопер проектов умных городов и регионов</h1>
+  <p data-ru="Мы превращаем потребности регионов Казахстана в готовые к реализации проекты — с понятной моделью, финансированием и лучшими технологиями, проверенными в Ханчжоу." data-en="We turn the needs of Kazakhstan's regions into implementation-ready projects — with a clear model, financing and the best technologies proven in Hangzhou.">Мы превращаем потребности регионов Казахстана в готовые к реализации проекты — с понятной моделью, финансированием и лучшими технологиями, проверенными в Ханчжоу.</p>
+  <div class="cta"><a class="btn gold" href="#contact" data-ru="Обсудить проект" data-en="Discuss a project">Обсудить проект</a><a class="btn ghost" href="#what" data-ru="Как мы работаем" data-en="How we work">Как мы работаем</a></div>
+  <div class="badge"><b>●</b><span data-ru="Партнёр Министерства искусственного интеллекта и цифрового развития РК по пилотному проекту «Смарт-регионы»" data-en="Partner of the Ministry of Artificial Intelligence and Digital Development of Kazakhstan in the Smart Regions pilot project">Партнёр Министерства искусственного интеллекта и цифрового развития РК по пилотному проекту «Смарт-регионы»</span></div>
+  <svg class="bridge" viewBox="0 0 80 46"><path d="M8 34 Q40 2 72 34" stroke="#fff" stroke-width="2" fill="none"/><line x1="2" y1="34" x2="78" y2="34" stroke="#fff" stroke-width="2"/><g stroke="#fff" stroke-width="1"><line x1="22" y1="34" x2="22" y2="20"/><line x1="31" y1="34" x2="31" y2="15"/><line x1="40" y1="34" x2="40" y2="13"/><line x1="49" y1="34" x2="49" y2="15"/><line x1="58" y1="34" x2="58" y2="20"/></g></svg>
+</div></div>
+
+<section id="about"><div class="wrap split">
+  <div>
+    <div class="kicker" data-ru="О компании" data-en="About us">О компании</div>
+    <h2 data-ru="Мост между потребностями регионов и лучшими решениями" data-en="A bridge between regional needs and the best solutions">Мост между потребностями регионов и лучшими решениями</h2>
+    <p class="lead" data-ru="Astana Hangzhou Bridge (AHB) — казахстанская компания, которая развивает проекты умных городов и регионов. Мы работаем вместе с государственными органами и регионами, помогая им выполнять задачи цифровизации быстрее, эффективнее и без лишней нагрузки на бюджет." data-en="Astana Hangzhou Bridge (AHB) is a Kazakhstan-based company that develops smart city and smart region projects. We work with government bodies and regions to help them deliver digitalization goals faster, more efficiently and with less pressure on public budgets.">Astana Hangzhou Bridge (AHB) — казахстанская компания, которая развивает проекты умных городов и регионов. Мы работаем вместе с государственными органами и регионами, помогая им выполнять задачи цифровизации быстрее, эффективнее и без лишней нагрузки на бюджет.</p>
+    <p class="lead" style="margin-top:14px" data-ru="Мы не продаём оборудование и не строим сами. Наша роль — девелопер: мы определяем, какой проект нужен, собираем его целиком и ведём до результата." data-en="We do not sell equipment or build ourselves. Our role is that of a developer: we define the right project, put it together and see it through to results.">Мы не продаём оборудование и не строим сами. Наша роль — девелопер: мы определяем, какой проект нужен, собираем его целиком и ведём до результата.</p>
+  </div>
+  <div class="quote"><p data-ru="Наша миссия — способствовать правильному развитию Казахстана с помощью лучшего международного опыта и технологий так, чтобы это было выгодно всем: государству, регионам, их жителям и партнёрам." data-en="Our mission is to support the right development of Kazakhstan with the best international experience and technologies — in a way that benefits everyone: the state, the regions, their residents and partners.">Наша миссия — способствовать правильному развитию Казахстана с помощью лучшего международного опыта и технологий так, чтобы это было выгодно всем: государству, регионам, их жителям и партнёрам.</p><small data-ru="Миссия AHB" data-en="AHB mission">Миссия AHB</small></div>
+</div></section>
+
+<section class="alt" id="what"><div class="wrap">
+  <div class="kicker" data-ru="Что мы делаем" data-en="What we do">Что мы делаем</div>
+  <h2 data-ru="От потребности региона до реализованного проекта" data-en="From regional need to delivered project">От потребности региона до реализованного проекта</h2>
+  <p class="lead" data-ru="Мы ведём проект на всех ключевых этапах — там, где регионам больше всего нужна помощь." data-en="We lead projects through every key stage — where regions need help the most.">Мы ведём проект на всех ключевых этапах — там, где регионам больше всего нужна помощь.</p>
+  <div class="steps">
+    <div class="step"><i>01</i><b data-ru="Обследование" data-en="Assessment">Обследование</b><span data-ru="Вместе с регионом изучаем, что сделано и что нужно сделать" data-en="Together with the region we review what is done and what is needed">Вместе с регионом изучаем, что сделано и что нужно сделать</span></div>
+    <div class="step"><i>02</i><b data-ru="Выбор проектов" data-en="Project selection">Выбор проектов</b><span data-ru="Определяем приоритетные проекты по пользе, срокам и финансированию" data-en="We prioritise projects by impact, timing and financing">Определяем приоритетные проекты по пользе, срокам и финансированию</span></div>
+    <div class="step"><i>03</i><b data-ru="Разработка" data-en="Development">Разработка</b><span data-ru="Концепция, финансовая модель и структура сделки" data-en="Concept, financial model and deal structure">Концепция, финансовая модель и структура сделки</span></div>
+    <div class="step"><i>04</i><b data-ru="Финансирование и партнёры" data-en="Financing & partners">Финансирование и партнёры</b><span data-ru="Сервисные модели, ГЧП, инвесторы и технологические партнёры" data-en="Service models, PPP, investors and technology partners">Сервисные модели, ГЧП, инвесторы и технологические партнёры</span></div>
+    <div class="step"><i>05</i><b data-ru="Сопровождение" data-en="Delivery support">Сопровождение</b><span data-ru="Ведём проект до запуска и результата" data-en="We support the project through launch and results">Ведём проект до запуска и результата</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker" data-ru="Подход" data-en="Approach">Подход</div>
+  <h2 data-ru="Почему с нами быстрее" data-en="Why it works faster with us">Почему с нами быстрее</h2>
+  <div class="grid g3" style="margin-top:32px">
+    <div class="card"><div class="num">1</div><h3 data-ru="Знание правил" data-en="We know the rules">Знание правил</h3><p data-ru="Проекты строятся по государственной методике построения смарт-городов и смарт-регионов, с учётом требований к цифровым системам и данным." data-en="Projects are built in line with the national smart city and smart region methodology and the requirements for digital systems and data.">Проекты строятся по государственной методике построения смарт-городов и смарт-регионов, с учётом требований к цифровым системам и данным.</p></div>
+    <div class="card"><div class="num">2</div><h3 data-ru="Опыт Ханчжоу" data-en="Hangzhou experience">Опыт Ханчжоу</h3><p data-ru="Ханчжоу — один из мировых лидеров в создании умного города. Мы адаптируем этот опыт и технологии к условиям Казахстана." data-en="Hangzhou is one of the world's leaders in building a smart city. We adapt its experience and technologies to Kazakhstan's conditions.">Ханчжоу — один из мировых лидеров в создании умного города. Мы адаптируем этот опыт и технологии к условиям Казахстана.</p></div>
+    <div class="card"><div class="num">3</div><h3 data-ru="Без лишней нагрузки на бюджет" data-en="Less pressure on budgets">Без лишней нагрузки на бюджет</h3><p data-ru="Предлагаем модели, где инвестор вкладывает средства и возвращает их из экономии ресурсов, — выгодно и региону, и партнёрам." data-en="We offer models where investors fund projects and recover costs from resource savings — a win for both regions and partners.">Предлагаем модели, где инвестор вкладывает средства и возвращает их из экономии ресурсов, — выгодно и региону, и партнёрам.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="directions"><div class="wrap">
+  <div class="kicker" data-ru="Направления" data-en="Focus areas">Направления</div>
+  <h2 data-ru="С чего начинается умный регион" data-en="Where a smart region begins">С чего начинается умный регион</h2>
+  <p class="lead" data-ru="Мы начинаем с конкретных проектов с понятным результатом, а затем масштабируем успешные решения на другие регионы." data-en="We start with concrete projects with clear results, then scale successful solutions to other regions.">Мы начинаем с конкретных проектов с понятным результатом, а затем масштабируем успешные решения на другие регионы.</p>
+  <div class="tags">
+    <span class="tag" data-ru="Умное освещение" data-en="Smart lighting">Умное освещение</span>
+    <span class="tag" data-ru="Учёт воды, электроэнергии, тепла и газа" data-en="Water, power, heat and gas metering">Учёт воды, электроэнергии, тепла и газа</span>
+    <span class="tag" data-ru="Очистка сточных вод" data-en="Wastewater treatment">Очистка сточных вод</span>
+    <span class="tag" data-ru="Ситуационные центры" data-en="Situation centres">Ситуационные центры</span>
+    <span class="tag" data-ru="Платформы данных и цифровые двойники" data-en="Data platforms and digital twins">Платформы данных и цифровые двойники</span>
+    <span class="tag" data-ru="Центры обработки данных" data-en="Data centres">Центры обработки данных</span>
+    <span class="tag" data-ru="Дроны и сервисы доставки" data-en="Drones and delivery services">Дроны и сервисы доставки</span>
+    <span class="tag" data-ru="Цифровое образование" data-en="Digital education">Цифровое образование</span>
+  </div>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="card"><h3 data-ru="Для регионов" data-en="For regions">Для регионов</h3><p data-ru="Понятный план, что строить и в каком порядке, готовые проекты с финансированием и рост в рейтингах." data-en="A clear plan of what to build and in what order, ready-to-go projects with financing, and better ratings.">Понятный план, что строить и в каком порядке, готовые проекты с финансированием и рост в рейтингах.</p></div>
+    <div class="card"><h3 data-ru="Для технологических компаний" data-en="For technology companies">Для технологических компаний</h3><p data-ru="Вход в проекты по понятным правилам, адаптация решений к требованиям Казахстана и меньше рисков." data-en="Entry into projects under clear rules, adaptation to Kazakhstan's requirements and lower risk.">Вход в проекты по понятным правилам, адаптация решений к требованиям Казахстана и меньше рисков.</p></div>
+    <div class="card"><h3 data-ru="Для инвесторов" data-en="For investors">Для инвесторов</h3><p data-ru="Подготовленные проекты с понятным заказчиком, моделью возврата средств и поддержкой региона." data-en="Well-prepared projects with a clear client, a payback model and regional support.">Подготовленные проекты с понятным заказчиком, моделью возврата средств и поддержкой региона.</p></div>
+  </div>
+</div></section>
+
+<section id="team" class="team"><div class="wrap">
+  <div class="kicker" data-ru="Команда" data-en="Team">Команда</div>
+  <h2 data-ru="Партнёры" data-en="Partners">Партнёры</h2>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card"><div class="avatar">АМ</div><div><h3 data-ru="Алишер Молдабаев" data-en="Alisher Moldabayev">Алишер Молдабаев</h3><p data-ru="Партнёр, руководитель" data-en="Partner, Managing Director">Партнёр, руководитель</p></div></div>
+    <div class="card"><div class="avatar">ЕА</div><div><h3 data-ru="Ермек Абилгазиев" data-en="Yermek Abilgaziyev">Ермек Абилгазиев</h3><p data-ru="Партнёр" data-en="Partner">Партнёр</p></div></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="kicker" data-ru="Контакты" data-en="Contact">Контакты</div>
+  <h2 data-ru="Обсудим ваш проект" data-en="Let's discuss your project">Обсудим ваш проект</h2>
+  <p class="lead" data-ru="Напишите нам — мы ответим и предложим следующий шаг." data-en="Write to us — we will reply and suggest the next step.">Напишите нам — мы ответим и предложим следующий шаг.</p>
+  <div class="lines">
+    <span>✉ <a href="mailto:astana.hangzhou.bridge@gmail.com">astana.hangzhou.bridge@gmail.com</a></span>
+    <span>☎ <a href="tel:+77762609060">+7 776 260 90 60</a></span>
+    <span>☎ <a href="tel:+77075566607">+7 707 55 666 07</a></span>
+    <span data-ru="Астана, Казахстан" data-en="Astana, Kazakhstan">Астана, Казахстан</span>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span data-ru="© 2026 ТОО «Astana Hangzhou Bridge»" data-en="© 2026 Astana Hangzhou Bridge LLP">© 2026 ТОО «Astana Hangzhou Bridge»</span><span data-ru="Астана · Ханчжоу" data-en="Astana · Hangzhou">Астана · Ханчжоу</span></div></footer>
+
+<script>
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-'+l+']').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+  document.getElementById('ru').classList.toggle('on',l==='ru');
+  document.getElementById('en').classList.toggle('on',l==='en');
+  document.title = l==='en' ? 'Astana Hangzhou Bridge — smart region project developer' : 'Astana Hangzhou Bridge — девелопер проектов умных регионов';
+  try{localStorage.setItem('ahb-lang',l)}catch(e){}
+}
+document.getElementById('ru').onclick=function(){setLang('ru')};
+document.getElementById('en').onclick=function(){setLang('en')};
+try{var s=localStorage.getItem('ahb-lang'); if(s) setLang(s); else if((navigator.language||'').indexOf('ru')!==0) setLang('en');}catch(e){}
+</script>
+</body>
+</html>
