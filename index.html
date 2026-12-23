@@ -19,8 +19,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(16,42,76,.97);backdrop-f
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;letter-spacing:1px}
 .brand small{display:block;font-weight:500;font-size:10px;letter-spacing:2.5px;color:var(--gold)}
-.menu{display:flex;gap:28px;align-items:center}
-.menu a{color:#C9D3E2;font-size:14px;font-weight:500}
+.menu{display:flex;gap:20px;align-items:center}
+.menu a{color:#C9D3E2;font-size:14px;font-weight:500;white-space:nowrap}
 .menu a:hover{color:#fff}
 .lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:20px;overflow:hidden}
 .lang button{background:none;border:0;color:#C9D3E2;padding:5px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
@@ -58,7 +58,8 @@ h2{font-size:36px;line-height:1.2;color:var(--navy);margin:10px 0 18px;font-weig
 .quote{background:var(--navy);color:#fff;border-radius:16px;padding:40px}
 .quote p{font-size:20px;line-height:1.5}
 .quote small{display:block;color:var(--gold);margin-top:16px;letter-spacing:2px;font-size:12px;text-transform:uppercase}
-.partner{display:flex;gap:32px;align-items:center}.partner img{width:150px;height:150px;object-fit:contain;border-radius:14px;flex-shrink:0;background:#fff}.partner .cn{color:var(--muted);font-size:14px;margin-bottom:10px}@media(max-width:900px){.partner{flex-direction:column;align-items:flex-start}}
+.partner{display:flex;gap:32px;align-items:center}.partner img{width:150px;height:150px;object-fit:contain;border-radius:14px;flex-shrink:0;background:#fff}.partner .cn{color:var(--muted);font-size:14px;margin-bottom:10px}@media(max-width:1100px){.menu a{display:none}}@media(max-width:900px){.partner{flex-direction:column;align-items:flex-start}}
+.tl{margin-top:36px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:26px}.tl .it{position:relative}.tl .it:before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.tl .it.plan:before{background:#fff;border:2px solid var(--gold)}.tl .d{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}.tl h3{font-size:18px;color:var(--navy);margin-bottom:6px}.tl p{color:var(--muted);font-size:15px;max-width:760px}
 .team .card{display:flex;gap:18px;align-items:center}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex-shrink:0}
 .contact{background:var(--navy);color:#fff;text-align:center}
@@ -69,7 +70,7 @@ h2{font-size:36px;line-height:1.2;color:var(--navy);margin:10px 0 18px;font-weig
 footer{background:var(--navy2);color:#8FA0B8;font-size:13px;padding:26px 0}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 [data-en]{}
-@media(max-width:900px){.hero h1{font-size:36px}.g3,.g4,.g2,.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.menu a{display:none}h2{font-size:28px}section{padding:64px 0}}
+@media(max-width:1100px){.menu a{display:none}}@media(max-width:900px){.hero h1{font-size:36px}.g3,.g4,.g2,.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.menu a{display:none}h2{font-size:28px}section{padding:64px 0}}
 </style>
 </head>
 <body>
@@ -80,6 +81,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <a href="#about" data-ru="О компании" data-en="About">О компании</a>
     <a href="#what" data-ru="Что мы делаем" data-en="What we do">Что мы делаем</a>
     <a href="#directions" data-ru="Направления" data-en="Focus areas">Направления</a>
+    <a href="#progress" data-ru="Что сделано" data-en="Progress">Что сделано</a>
     <a href="#team" data-ru="Команда" data-en="Team">Команда</a>
     <a href="#partner" data-ru="Партнёр" data-en="Partner">Партнёр</a>
     <a href="#contact" data-ru="Контакты" data-en="Contact">Контакты</a>
@@ -147,6 +149,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="card"><h3 data-ru="Для регионов" data-en="For regions">Для регионов</h3><p data-ru="Понятный план, что строить и в каком порядке, готовые проекты с финансированием и рост в рейтингах." data-en="A clear plan of what to build and in what order, ready-to-go projects with financing, and better ratings.">Понятный план, что строить и в каком порядке, готовые проекты с финансированием и рост в рейтингах.</p></div>
     <div class="card"><h3 data-ru="Для технологических компаний" data-en="For technology companies">Для технологических компаний</h3><p data-ru="Вход в проекты по понятным правилам, адаптация решений к требованиям Казахстана и меньше рисков." data-en="Entry into projects under clear rules, adaptation to Kazakhstan's requirements and lower risk.">Вход в проекты по понятным правилам, адаптация решений к требованиям Казахстана и меньше рисков.</p></div>
     <div class="card"><h3 data-ru="Для инвесторов" data-en="For investors">Для инвесторов</h3><p data-ru="Подготовленные проекты с понятным заказчиком, моделью возврата средств и поддержкой региона." data-en="Well-prepared projects with a clear client, a payback model and regional support.">Подготовленные проекты с понятным заказчиком, моделью возврата средств и поддержкой региона.</p></div>
+  </div>
+</div></section>
+
+<section id="progress"><div class="wrap">
+  <div class="kicker" data-ru="Что уже сделано" data-en="Progress">Что уже сделано</div>
+  <h2 data-ru="От первого визита к проектам в регионах" data-en="From the first visit to projects in the regions">От первого визита к проектам в регионах</h2>
+  <div class="tl">
+    <div class="it"><div class="d" data-ru="Сентябрь 2026" data-en="September 2026">Сентябрь 2026</div><h3 data-ru="Визит в Ханчжоу" data-en="Visit to Hangzhou">Визит в Ханчжоу</h3><p data-ru="Делегация Министерства искусственного интеллекта и цифрового развития РК во главе с вице-министром и представители 12 регионов Казахстана изучили опыт умного города Ханчжоу и технологии ведущих компаний. Мы участвовали в подготовке и сопровождении визита." data-en="A delegation of the Ministry of Artificial Intelligence and Digital Development of Kazakhstan led by the Vice Minister, together with representatives of 12 regions, studied Hangzhou's smart city experience and the technologies of leading companies. We took part in preparing and supporting the visit.">Делегация Министерства искусственного интеллекта и цифрового развития РК во главе с вице-министром и представители 12 регионов Казахстана изучили опыт умного города Ханчжоу и технологии ведущих компаний. Мы участвовали в подготовке и сопровождении визита.</p></div>
+    <div class="it"><div class="d" data-ru="Декабрь 2026" data-en="December 2026">Декабрь 2026</div><h3 data-ru="Официальный старт совместного проекта с МИИЦР" data-en="Official launch of the joint project with the Ministry">Официальный старт совместного проекта с МИИЦР</h3><p data-ru="Подписан меморандум с Министерством искусственного интеллекта и цифрового развития РК о совместном пилотном проекте «Смарт-регионы». В его рамках AHB разрабатывает проекты для регионов и развивает центр изучения умных городов и регионов." data-en="A memorandum was signed with the Ministry of Artificial Intelligence and Digital Development of Kazakhstan on the joint Smart Regions pilot project. Within it, AHB develops projects for the regions and builds a centre for the study of smart cities and regions.">Подписан меморандум с Министерством искусственного интеллекта и цифрового развития РК о совместном пилотном проекте «Смарт-регионы». В его рамках AHB разрабатывает проекты для регионов и развивает центр изучения умных городов и регионов.</p></div>
+    <div class="it"><div class="d" data-ru="Декабрь 2026" data-en="December 2026">Декабрь 2026</div><h3 data-ru="Жамбылская область: три проекта" data-en="Zhambyl region: three projects">Жамбылская область: три проекта</h3><p data-ru="Вместе с Акиматом Жамбылской области и китайскими технологическими партнёрами начата разработка трёх проектов: центр обработки данных, очистка сточных вод и умное освещение." data-en="Together with the Zhambyl Region Akimat and Chinese technology partners, we started developing three projects: a data centre, wastewater treatment and smart lighting.">Вместе с Акиматом Жамбылской области и китайскими технологическими партнёрами начата разработка трёх проектов: центр обработки данных, очистка сточных вод и умное освещение.</p></div>
+    <div class="it"><div class="d" data-ru="Декабрь 2026" data-en="December 2026">Декабрь 2026</div><h3 data-ru="Шымкент: ситуационный центр" data-en="Shymkent: situation centre">Шымкент: ситуационный центр</h3><p data-ru="Разрабатываем решение для единого ситуационного центра и цифрового двойника города на основе лучшего опыта Ханчжоу и с учётом государственной методики смарт-регионов." data-en="We are developing a solution for a unified situation centre and a digital twin of the city, based on Hangzhou's best practice and in line with the national smart region methodology.">Разрабатываем решение для единого ситуационного центра и цифрового двойника города на основе лучшего опыта Ханчжоу и с учётом государственной методики смарт-регионов.</p></div>
+    <div class="it"><div class="d" data-ru="Декабрь 2026" data-en="December 2026">Декабрь 2026</div><h3 data-ru="Туркестанская область: доставка дронами" data-en="Turkestan region: drone delivery">Туркестанская область: доставка дронами</h3><p data-ru="При поддержке Акимата области готовим пилотный проект сервиса доставки дронами." data-en="With the support of the regional Akimat, we are preparing a pilot drone delivery service.">При поддержке Акимата области готовим пилотный проект сервиса доставки дронами.</p></div>
+    <div class="it plan"><div class="d" data-ru="Январь 2027" data-en="January 2027">Январь 2027</div><h3 data-ru="Следующие шаги" data-en="Next steps">Следующие шаги</h3><p data-ru="Рабочие поездки в регионы для подготовки проектов и первое исследование центра — о том, как Ханчжоу построил умный город и что из этого опыта применимо в Казахстане." data-en="Working trips to the regions to prepare projects, and the centre's first study — on how Hangzhou built its smart city and what can be applied in Kazakhstan.">Рабочие поездки в регионы для подготовки проектов и первое исследование центра — о том, как Ханчжоу построил умный город и что из этого опыта применимо в Казахстане.</p></div>
   </div>
 </div></section>
 
